@@ -323,11 +323,6 @@
                   JavaScript fetch
                 </button>
               </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-bonus" type="button" role="tab">
-                  Bonus
-                </button>
-              </li>
             </ul>
             <div class="tab-content">
 
@@ -368,26 +363,6 @@
 
   <span class="t-kw">return</span> data
 }</pre>
-              </div>
-
-              <!-- Bonus: live impressions -->
-              <div class="tab-pane fade" id="tab-bonus" role="tabpanel">
-<pre><span class="t-cm">// Bonus — impressions increase by 5 every 2 seconds</span>
-<span class="t-kw">import</span> { ref, onMounted, onUnmounted } <span class="t-kw">from</span> <span class="t-str">'vue'</span>
-
-<span class="t-kw">const</span> liveImpressions = <span class="t-fn">ref</span>(<span class="t-num">0</span>)
-<span class="t-kw">let</span> timer
-
-<span class="t-fn">onMounted</span>(<span class="t-kw">async</span> () => {
-  <span class="t-kw">const</span> { data } = <span class="t-kw">await</span> axios.<span class="t-fn">get</span>(API)
-  liveImpressions.value = data.impressions.total
-
-  timer = <span class="t-fn">setInterval</span>(() => {
-    liveImpressions.value += <span class="t-num">5</span>
-  }, <span class="t-num">2000</span>)
-})
-
-<span class="t-fn">onUnmounted</span>(() => <span class="t-fn">clearInterval</span>(timer))</pre>
               </div>
 
             </div>
