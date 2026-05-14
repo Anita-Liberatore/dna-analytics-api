@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DnA Analytics API</title>
+
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ══════════ NAVBAR ══════════ -->
+  <nav class="navbar navbar-dark bg-dark-900 border-bottom border-dark sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-black" href="#">
+        <i class="bi bi-bar-chart-line-fill text-accent me-2"></i>DnA<span>Analytics</span>
+      </a>
+      <div class="d-flex align-items-center gap-3">
+        <span class="badge bg-accent text-dark fw-bold">v1.0</span>
+        <a href="https://github.com/Anita-Liberatore/dna-analytics-api"
+           class="btn btn-sm btn-outline-secondary"
+           target="_blank" rel="noopener"
+           aria-label="View source on GitHub">
+          <i class="bi bi-github me-1"></i>GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- ══════════ HERO ══════════ -->
+  <section class="hero-section py-5">
+    <div class="container py-lg-4">
+      <div class="row align-items-center g-5">
+
+        <!-- Left: copy -->
+        <div class="col-lg-6">
+          <span class="hero-eyebrow mb-3">
+            <i class="bi bi-broadcast"></i> Mock REST API
+          </span>
+          <h1 class="hero-title text-white mb-4">
+            Newspaper<br>
+            <span class="text-accent">Analytics</span><br>
+            API
+          </h1>
+          <p class="text-secondary mb-4" style="font-size:1.05rem; line-height:1.7">
+            A static JSON dataset simulating a real-time analytics backend
+            for the <strong class="text-white">DnA</strong> online newspaper.
+            30 days of daily data — subscriptions, impressions, clicks
+            and average time on site.
+          </p>
+
+          <!-- Endpoint box -->
+          <div class="endpoint-box mb-4">
+            <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+              <span class="badge bg-accent text-dark fw-bold font-mono" style="font-size:.7rem">GET</span>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2"
+                      onclick="copyEndpoint(this)"
+                      aria-label="Copy endpoint URL">
+                <i class="bi bi-clipboard"></i>
+              </button>
+            </div>
+            <p class="endpoint-url mb-0" id="endpoint-url">
+              https://raw.githubusercontent.com/Anita-Liberatore/dna-analytics-api/master/analytics.json
+            </p>
+          </div>
+
+          <div class="d-flex flex-wrap gap-2">
+            <a href="analytics.json" class="btn btn-accent btn-sm px-3" target="_blank">
+              <i class="bi bi-filetype-json me-1"></i>View JSON
+            </a>
+            <a href="#demo" class="btn btn-outline-secondary btn-sm px-3">
+              <i class="bi bi-play-circle me-1"></i>Live demo
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: live dashboard preview -->
+        <div class="col-lg-6">
+          <div class="dash-wrap">
+            <div class="dash-frame" id="hero-dash">
+              <!-- Browser chrome -->
+              <div class="dash-chrome">
+                <div class="dash-dot" style="background:#ff5f57"></div>
+                <div class="dash-dot" style="background:#febc2e"></div>
+                <div class="dash-dot" style="background:#28c840"></div>
+                <div class="dash-urlbar">dna-newsroom.io/analytics</div>
+              </div>
+              <!-- Dashboard body -->
+              <div class="dash-body">
+                <div class="dash-header">
+                  <span class="dash-title">Newspaper Analytics</span>
+                  <span class="dash-period">April 2025</span>
+                </div>
+
+                <div class="dash-chart-area">
+                  <div class="dash-chart-label" id="chart-label">Subscriptions</div>
+                  <svg class="dash-chart-svg" id="dash-chart" viewBox="0 0 640 110"
+                       aria-label="Line chart of selected metric"></svg>
+                </div>
+
+                <div class="dash-tiles" id="dash-tiles">
+                  <div class="dash-tile active" data-metric="subscriptions" onclick="selectMetric(this)" role="button" tabindex="0" aria-label="Show subscriptions chart">
+                    <div class="dash-tile-lbl">Subscriptions</div>
+                    <div class="dash-tile-val" id="val-subscriptions">—</div>
+                  </div>
+                  <div class="dash-tile" data-metric="impressions" onclick="selectMetric(this)" role="button" tabindex="0" aria-label="Show impressions chart">
+                    <div class="dash-tile-lbl">Impressions</div>
+                    <div class="dash-tile-val" id="val-impressions">—</div>
+                  </div>
+                  <div class="dash-tile" data-metric="clicks" onclick="selectMetric(this)" role="button" tabindex="0" aria-label="Show clicks chart">
+                    <div class="dash-tile-lbl">Clicks</div>
+                    <div class="dash-tile-val" id="val-clicks">—</div>
+                  </div>
+                  <div class="dash-tile" data-metric="avgTime" onclick="selectMetric(this)" role="button" tabindex="0" aria-label="Show average time chart">
+                    <div class="dash-tile-lbl">Avg Time</div>
+                    <div class="dash-tile-val" id="val-avgTime">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ STATS STRIP ══════════ -->
+  <div class="stats-strip py-3">
+    <div class="container">
+      <div class="row text-center g-3">
+        <div class="col-6 col-md-3">
+          <div class="stat-num">4</div>
+          <div class="stat-lbl">Metrics</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-num">30</div>
+          <div class="stat-lbl">Daily data points</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-num">1</div>
+          <div class="stat-lbl">Endpoint</div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-num">0</div>
+          <div class="stat-lbl">Auth required</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ══════════ SCHEMA ══════════ -->
+  <section class="py-5 bg-white" id="schema">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- Top-level structure -->
+        <div class="col-lg-6">
+          <span class="section-chip section-chip-light mb-2">
+            <i class="bi bi-braces"></i> Schema
+          </span>
+          <h2 class="fw-bold text-dark mb-1 mt-2">Response structure</h2>
+          <p class="text-secondary mb-4">The root object has 4 keys — one per metric.</p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Key</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>subscriptions</code></td>
+                  <td><span class="badge bg-info-subtle text-info-emphasis fw-semibold font-mono">object</span></td>
+                  <td>New subscriber registrations per day</td>
+                </tr>
+                <tr>
+                  <td><code>impressions</code></td>
+                  <td><span class="badge bg-info-subtle text-info-emphasis fw-semibold font-mono">object</span></td>
+                  <td>Total page views per day</td>
+                </tr>
+                <tr>
+                  <td><code>clicks</code></td>
+                  <td><span class="badge bg-info-subtle text-info-emphasis fw-semibold font-mono">object</span></td>
+                  <td>Article link clicks per day</td>
+                </tr>
+                <tr>
+                  <td><code>avgTime</code></td>
+                  <td><span class="badge bg-info-subtle text-info-emphasis fw-semibold font-mono">object</span></td>
+                  <td>Average time on site per day (seconds)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Metric object shape -->
+        <div class="col-lg-6">
+          <span class="section-chip section-chip-light mb-2">
+            <i class="bi bi-diagram-3"></i> Metric object
+          </span>
+          <h2 class="fw-bold text-dark mb-1 mt-2">Each metric contains</h2>
+          <p class="text-secondary mb-4">A <code>total</code> summary and a <code>data</code> time series.</p>
+
+          <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Field</th>
+                  <th>Type</th>
+                  <th>Description</th>
+                  <th>Example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>total</code></td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis fw-semibold font-mono">number</span></td>
+                  <td>Overall aggregate for the period</td>
+                  <td class="font-mono text-secondary">4821</td>
+                </tr>
+                <tr>
+                  <td><code>data</code></td>
+                  <td><span class="badge bg-success-subtle text-success-emphasis fw-semibold font-mono">array</span></td>
+                  <td>Array of daily data points</td>
+                  <td class="font-mono text-secondary">[…]</td>
+                </tr>
+                <tr>
+                  <td><code>data[].date</code></td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis fw-semibold font-mono">string</span></td>
+                  <td>ISO date <code>YYYY-MM-DD</code></td>
+                  <td class="font-mono text-secondary">"2025-04-01"</td>
+                </tr>
+                <tr>
+                  <td><code>data[].value</code></td>
+                  <td><span class="badge bg-warning-subtle text-warning-emphasis fw-semibold font-mono">number</span></td>
+                  <td>Metric value for that day</td>
+                  <td class="font-mono text-secondary">142</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- JSON preview -->
+        <div class="col-12">
+          <h3 class="fw-bold text-dark mb-3" style="font-size:1rem">JSON preview</h3>
+          <div class="code-block">
+            <pre>{
+  <span class="t-str">"subscriptions"</span>: {
+    <span class="t-str">"total"</span>: <span class="t-num">4821</span>,
+    <span class="t-str">"data"</span>: [
+      { <span class="t-str">"date"</span>: <span class="t-str">"2025-04-01"</span>, <span class="t-str">"value"</span>: <span class="t-num">142</span> },
+      { <span class="t-str">"date"</span>: <span class="t-str">"2025-04-02"</span>, <span class="t-str">"value"</span>: <span class="t-num">138</span> },
+      <span class="t-cm">// … 28 more daily entries</span>
+    ]
+  },
+  <span class="t-str">"impressions"</span>: { <span class="t-cm">/* same shape */</span> },
+  <span class="t-str">"clicks"</span>:       { <span class="t-cm">/* same shape */</span> },
+  <span class="t-str">"avgTime"</span>:       { <span class="t-cm">/* same shape */</span> }
+}</pre>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ FETCH EXAMPLES ══════════ -->
+  <section class="py-5 bg-dark-800" id="demo">
+    <div class="container">
+      <div class="row align-items-start g-5">
+
+        <div class="col-lg-4">
+          <span class="section-chip section-chip-dark mb-2">
+            <i class="bi bi-code-slash"></i> Integration
+          </span>
+          <h2 class="text-white fw-bold mt-2 mb-2">Fetch the data</h2>
+          <p class="text-secondary mb-4">
+            Use <strong class="text-white">Axios</strong> inside your Vue.js component.
+            No CORS issues — served directly from GitHub raw.
+          </p>
+
+          <div class="endpoint-box">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="badge bg-accent text-dark fw-bold font-mono" style="font-size:.7rem">GET</span>
+              <span class="text-secondary" style="font-size:.75rem">Single endpoint, full payload</span>
+            </div>
+            <p class="endpoint-url mb-0" style="font-size:.72rem">
+              https://raw.githubusercontent.com/<br>
+              Anita-Liberatore/dna-analytics-api/<br>
+              master/analytics.json
+            </p>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="code-block">
+            <ul class="nav nav-tabs" id="fetchTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-vue" type="button" role="tab">
+                  Vue 3 + Axios
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-js" type="button" role="tab">
+                  JavaScript fetch
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-bonus" type="button" role="tab">
+                  Bonus
+                </button>
+              </li>
+            </ul>
+            <div class="tab-content">
+
+              <!-- Vue 3 + Axios -->
+              <div class="tab-pane fade show active" id="tab-vue" role="tabpanel">
+<pre><span class="t-kw">import</span> { ref, onMounted } <span class="t-kw">from</span> <span class="t-str">'vue'</span>
+<span class="t-kw">import</span> axios <span class="t-kw">from</span> <span class="t-str">'axios'</span>
+
+<span class="t-kw">const</span> API = <span class="t-str">'https://raw.githubusercontent.com/Anita-Liberatore/dna-analytics-api/master/analytics.json'</span>
+
+<span class="t-kw">const</span> analytics    = <span class="t-fn">ref</span>(<span class="t-kw">null</span>)
+<span class="t-kw">const</span> activeMetric = <span class="t-fn">ref</span>(<span class="t-str">'subscriptions'</span>)
+
+<span class="t-fn">onMounted</span>(<span class="t-kw">async</span> () => {
+  <span class="t-kw">const</span> { data } = <span class="t-kw">await</span> axios.<span class="t-fn">get</span>(API)
+  analytics.value = data
+})
+
+<span class="t-cm">// Chart data for the selected metric:</span>
+<span class="t-kw">const</span> chartData = <span class="t-fn">computed</span>(() =>
+  analytics.value?.[activeMetric.value]?.data ?? []
+)</pre>
+              </div>
+
+              <!-- Plain fetch -->
+              <div class="tab-pane fade" id="tab-js" role="tabpanel">
+<pre><span class="t-kw">const</span> API = <span class="t-str">'https://raw.githubusercontent.com/Anita-Liberatore/dna-analytics-api/master/analytics.json'</span>
+
+<span class="t-kw">async function</span> <span class="t-fn">loadAnalytics</span>() {
+  <span class="t-kw">const</span> res  = <span class="t-kw">await</span> <span class="t-fn">fetch</span>(API)
+  <span class="t-kw">const</span> data = <span class="t-kw">await</span> res.<span class="t-fn">json</span>()
+
+  <span class="t-cm">// data.subscriptions.total  → 4821</span>
+  <span class="t-cm">// data.subscriptions.data   → [{date, value}, …]</span>
+  <span class="t-cm">// data.impressions.total    → 344820</span>
+  <span class="t-cm">// data.clicks.total         → 22418</span>
+  <span class="t-cm">// data.avgTime.total        → 196</span>
+
+  <span class="t-kw">return</span> data
+}</pre>
+              </div>
+
+              <!-- Bonus: live impressions -->
+              <div class="tab-pane fade" id="tab-bonus" role="tabpanel">
+<pre><span class="t-cm">// Bonus — impressions increase by 5 every 2 seconds</span>
+<span class="t-kw">import</span> { ref, onMounted, onUnmounted } <span class="t-kw">from</span> <span class="t-str">'vue'</span>
+
+<span class="t-kw">const</span> liveImpressions = <span class="t-fn">ref</span>(<span class="t-num">0</span>)
+<span class="t-kw">let</span> timer
+
+<span class="t-fn">onMounted</span>(<span class="t-kw">async</span> () => {
+  <span class="t-kw">const</span> { data } = <span class="t-kw">await</span> axios.<span class="t-fn">get</span>(API)
+  liveImpressions.value = data.impressions.total
+
+  timer = <span class="t-fn">setInterval</span>(() => {
+    liveImpressions.value += <span class="t-num">5</span>
+  }, <span class="t-num">2000</span>)
+})
+
+<span class="t-fn">onUnmounted</span>(() => <span class="t-fn">clearInterval</span>(timer))</pre>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ CATALOG ══════════ -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <span class="section-chip section-chip-light mb-2">
+        <i class="bi bi-table"></i> Dataset
+      </span>
+      <h2 class="fw-bold text-dark mt-2 mb-1">30-day dataset</h2>
+      <p class="text-secondary mb-4">Daily values for April 2025 — tap a metric tab to explore.</p>
+
+      <!-- Metric tabs -->
+      <ul class="nav nav-tabs border-bottom mb-3" id="catalogTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tbl-sub" type="button" role="tab">Subscriptions</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tbl-imp" type="button" role="tab">Impressions</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tbl-clk" type="button" role="tab">Clicks</button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tbl-avg" type="button" role="tab">Avg Time</button>
+        </li>
+      </ul>
+
+      <div class="tab-content">
+        <div class="tab-pane fade show active" id="tbl-sub" role="tabpanel">
+          <div class="table-responsive"><table class="table table-bordered table-hover align-middle mb-0" id="t-subscriptions"></table></div>
+        </div>
+        <div class="tab-pane fade" id="tbl-imp" role="tabpanel">
+          <div class="table-responsive"><table class="table table-bordered table-hover align-middle mb-0" id="t-impressions"></table></div>
+        </div>
+        <div class="tab-pane fade" id="tbl-clk" role="tabpanel">
+          <div class="table-responsive"><table class="table table-bordered table-hover align-middle mb-0" id="t-clicks"></table></div>
+        </div>
+        <div class="tab-pane fade" id="tbl-avg" role="tabpanel">
+          <div class="table-responsive"><table class="table table-bordered table-hover align-middle mb-0" id="t-avgTime"></table></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="py-4 bg-dark-900 border-top border-dark text-center">
+    <p class="text-secondary mb-0" style="font-size:.8rem">
+      DnA Analytics API — mock dataset for educational use ·
+      <a href="https://github.com/Anita-Liberatore/dna-analytics-api" class="text-accent text-decoration-none" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </footer>
+
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const API_URL = 'analytics.json'
+    let analyticsData = null
+    let currentMetric = 'subscriptions'
+
+    /* ── LOAD DATA ─────────────────────────────────────── */
+
+    async function loadData() {
+      try {
+        const res = await fetch(API_URL)
+        analyticsData = await res.json()
+
+        updateTiles()
+        renderChart(currentMetric)
+        renderAllTables()
+      } catch (e) {
+        console.error('Failed to load analytics data', e)
+      }
+    }
+
+    /* ── TILE VALUES ───────────────────────────────────── */
+
+    function updateTiles() {
+      const fmt = (k, v) => {
+        if (k === 'impressions' || k === 'subscriptions' || k === 'clicks') {
+          return v >= 1000 ? (v / 1000).toFixed(1) + 'k' : v
+        }
+        if (k === 'avgTime') return v + 's'
+        return v
+      }
+
+      for (const key of ['subscriptions', 'impressions', 'clicks', 'avgTime']) {
+        const el = document.getElementById('val-' + key)
+        if (el) el.textContent = fmt(key, analyticsData[key].total)
+      }
+    }
+
+    /* ── SVG LINE CHART ────────────────────────────────── */
+
+    function renderChart(metric) {
+      currentMetric = metric
+      document.getElementById('chart-label').textContent =
+        { subscriptions: 'Subscriptions', impressions: 'Impressions',
+          clicks: 'Clicks', avgTime: 'Avg Time (sec)' }[metric]
+
+      const dataset = analyticsData[metric].data
+      const values  = dataset.map(d => d.value)
+      const W = 640, H = 110
+      const padX = 10, padY = 12
+      const plotW = W - padX * 2
+      const plotH = H - padY * 2
+      const min   = Math.min(...values)
+      const max   = Math.max(...values)
+      const range = max - min || 1
+
+      const xs = values.map((_, i) => padX + (i / (values.length - 1)) * plotW)
+      const ys = values.map(v => padY + plotH - ((v - min) / range) * plotH)
+
+      // Grid lines (3 horizontal)
+      const gridLines = [0, .5, 1].map(t => {
+        const y = padY + plotH * (1 - t)
+        const label = Math.round(min + range * t)
+        return `<line x1="${padX}" y1="${y}" x2="${W - padX}" y2="${y}"
+                  stroke="rgba(148,163,184,.25)" stroke-width="1"/>`
+      }).join('')
+
+      // Area fill path
+      const areaPath = `M${padX},${padY + plotH} ` +
+        xs.map((x, i) => `L${x},${ys[i]}`).join(' ') +
+        ` L${W - padX},${padY + plotH} Z`
+
+      // Line path
+      const linePath = `M${xs[0]},${ys[0]} ` +
+        xs.slice(1).map((x, i) => `L${x},${ys[i + 1]}`).join(' ')
+
+      // Dots (only first, last and peak)
+      const peakIdx = values.indexOf(max)
+      const dotIdxs = [...new Set([0, peakIdx, values.length - 1])]
+      const dots = dotIdxs.map(i =>
+        `<circle cx="${xs[i]}" cy="${ys[i]}" r="3.5"
+          fill="#06b6d4" stroke="#fff" stroke-width="1.5"/>`
+      ).join('')
+
+      const svg = document.getElementById('dash-chart')
+      svg.innerHTML = `
+        ${gridLines}
+        <path d="${areaPath}" fill="rgba(6,182,212,0.08)"/>
+        <path d="${linePath}" fill="none" stroke="#06b6d4" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+        ${dots}
+      `
+    }
+
+    /* ── METRIC TILE CLICK ─────────────────────────────── */
+
+    function selectMetric(tile) {
+      document.querySelectorAll('.dash-tile').forEach(t => t.classList.remove('active'))
+      tile.classList.add('active')
+      renderChart(tile.dataset.metric)
+    }
+
+    /* ── DATA TABLES ───────────────────────────────────── */
+
+    function renderAllTables() {
+      const UNIT = { subscriptions: '', impressions: '', clicks: '', avgTime: ' s' }
+      const LABEL = { subscriptions: 'New subscribers', impressions: 'Page views',
+                      clicks: 'Link clicks', avgTime: 'Avg time on site' }
+
+      for (const key of ['subscriptions', 'impressions', 'clicks', 'avgTime']) {
+        const el = document.getElementById('t-' + key)
+        if (!el) continue
+        const metric = analyticsData[key]
+        el.innerHTML = `
+          <thead class="table-light">
+            <tr>
+              <th>Date</th>
+              <th>${LABEL[key]}</th>
+            </tr>
+          </thead>
+          <tfoot>
+            <tr class="table-active fw-bold">
+              <td>${key === 'avgTime' ? 'Overall average' : 'Total'}</td>
+              <td>${metric.total.toLocaleString()}${UNIT[key]}</td>
+            </tr>
+          </tfoot>
+          <tbody>
+            ${metric.data.map(d => `
+              <tr>
+                <td class="font-mono text-secondary">${d.date}</td>
+                <td class="fw-semibold">${d.value.toLocaleString()}${UNIT[key]}</td>
+              </tr>`).join('')}
+          </tbody>`
+      }
+    }
+
+    /* ── COPY ENDPOINT ─────────────────────────────────── */
+
+    function copyEndpoint(btn) {
+      const url = document.getElementById('endpoint-url').textContent.trim()
+      navigator.clipboard.writeText(url).then(() => {
+        btn.innerHTML = '<i class="bi bi-check2"></i>'
+        setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard"></i>' }, 1800)
+      })
+    }
+
+    /* ── KEYBOARD SUPPORT FOR TILES ────────────────────── */
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.dash-tile').forEach(tile => {
+        tile.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault()
+            selectMetric(tile)
+          }
+        })
+      })
+      loadData()
+    })
+  </script>
+
+</body>
+</html>
